@@ -78,7 +78,7 @@
     <string name="dialog_privacy_updated">RaPlay · 13 септември 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Четене · → Затваряне · Назад — връщане</string>
     <string name="dialog_privacy_publisher_title">Издател и контакт</string>
-    <string name="dialog_privacy_publisher_body">Издател на RaPlay е %1$s, проект open-ott-play. За поверителност, поддръжка и изтриване на данни пишете на %2$s. Преди изпращане премахнете пароли, токени, файлове с настройки и друга поверителна информация.</string>
+    <string name="dialog_privacy_publisher_body">Издател на RaPlay е %1$s. За поверителност, поддръжка и изтриване на данни пишете на %2$s. Преди изпращане премахнете пароли, токени, файлове с настройки и друга поверителна информация.</string>
     <string name="dialog_privacy_purpose_title">Предназначение</string>
     <string name="dialog_privacy_purpose_body">Приложението възпроизвежда вашите плейлисти и IPTV източници. Не продава абонаменти, не създава собствени потребителски профили и не предлага търговски каталог. Демонстрацията е синтетично видео без мрежа. Използвайте само съдържание и данни за достъп, до които имате законен достъп.</string>
     <string name="dialog_privacy_input_title">Данни, които въвеждате</string>
