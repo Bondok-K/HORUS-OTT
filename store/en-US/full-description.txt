@@ -10,4 +10,4 @@ Your sources and credentials are stored locally with Android Keystore encryption
 
 The interface follows your Android language preferences, with English as the fallback. Choose from 20 languages in Settings, or use the system default. All interface languages are included for offline use. No advertisements, subscriptions or commercial channel catalog are included. You must supply sources and accounts you are authorized to use. Provider features, formats, codecs and DRM playback depend on your service and Android device; the app does not grant access to protected content.
 
-Published by alvit. Support and privacy: alvit.work@gmail.com
+Published by MB. Support and privacy: support@horustv.net
