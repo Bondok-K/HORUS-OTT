@@ -78,7 +78,7 @@
     <string name="dialog_privacy_updated">RaPlay · 13. September 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Lesen · → Schließen · Zurück zum Zurückkehren</string>
     <string name="dialog_privacy_publisher_title">Herausgeber und Kontakt</string>
-    <string name="dialog_privacy_publisher_body">RaPlay wird von %1$s im Projekt open-ott-play herausgegeben. Fragen zu Datenschutz, Unterstützung und Datenlöschung richten Sie an %2$s. Entfernen Sie vor dem Senden Passwörter, Tokens, Einstellungsdateien und andere vertrauliche Informationen.</string>
+    <string name="dialog_privacy_publisher_body">RaPlay wird von %1$s herausgegeben. Fragen zu Datenschutz, Unterstützung und Datenlöschung richten Sie an %2$s. Entfernen Sie vor dem Senden Passwörter, Tokens, Einstellungsdateien und andere vertrauliche Informationen.</string>
     <string name="dialog_privacy_purpose_title">Zweck der App</string>
     <string name="dialog_privacy_purpose_body">Die App spielt Ihre Wiedergabelisten und IPTV-Quellen ab. Sie verkauft keine Abonnements, erstellt keine eigenen Benutzerkonten und bietet keinen kommerziellen Katalog. Die integrierte Demo ist ein synthetisches Offlinevideo. Verwenden Sie nur Inhalte und Zugangsdaten, auf die Sie rechtmäßig zugreifen dürfen.</string>
     <string name="dialog_privacy_input_title">Von Ihnen eingegebene Daten</string>
