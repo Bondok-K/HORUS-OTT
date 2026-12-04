@@ -1,6 +1,6 @@
 # Privacy publication preparation
 
-The offline privacy screen is implemented in `app/src/main/java/play/ott/nativeapp/ui/PrivacyPolicy.kt` and is available from onboarding and settings. Its factual content is centralized in `privacyPolicySections()`. Transport wording follows the build's `BuildConfig.ALLOW_INSECURE_HTTP` flag. Publisher identity and contact details are centralized in `PrivacyPublisher`: `alvit` and `alvit.work@gmail.com`, matching the OTT-play project's existing public policy. The English public copy is `docs/privacy-policy.md`.
+The offline privacy screen is implemented in `app/src/main/java/play/ott/nativeapp/ui/PrivacyPolicy.kt` and is available from onboarding and settings. Its factual content is centralized in `privacyPolicySections()`. Transport wording follows the build's `BuildConfig.ALLOW_INSECURE_HTTP` flag. Publisher identity and contact details are centralized in `PrivacyPublisher`: `MB` and `support@horustv.net`. The English public copy is `docs/privacy-policy.md`.
 
 The standalone public policy has been published at **[https://astral-oasis-sbqd.here.now/](https://astral-oasis-sbqd.here.now/)** using the project's authenticated permanent here.now account. The URL is recorded in `store/contact.json`; the page is built from `docs/privacy-policy.md` by `scripts/build-privacy-site.py` into `docs/site/index.html`. The Native repository is private, so repository URLs are not public policy or support destinations.
 
