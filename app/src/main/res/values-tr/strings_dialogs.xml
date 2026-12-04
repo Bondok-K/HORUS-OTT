@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Gizlilik politikası</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 13 Eylül 2026</string>
+    <string name="dialog_privacy_updated">RaPlay · 13 Eylül 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Oku · → Kapat · Dönmek için Geri</string>
     <string name="dialog_privacy_publisher_title">Yayıncı ve iletişim</string>
-    <string name="dialog_privacy_publisher_body">OTT-play Native for Android, open-ott-play projesinden %1$s tarafından yayınlanır. Gizlilik, destek ve veri silme talepleri için %2$s adresine yazın. Göndermeden önce parolaları, erişim belirteçlerini, ayar dosyalarını ve diğer gizli bilgileri kaldırın.</string>
+    <string name="dialog_privacy_publisher_body">RaPlay, %1$s tarafından yayınlanır. Gizlilik, destek ve veri silme talepleri için %2$s adresine yazın. Göndermeden önce parolaları, erişim belirteçlerini, ayar dosyalarını ve diğer gizli bilgileri kaldırın.</string>
     <string name="dialog_privacy_purpose_title">Uygulamanın amacı</string>
     <string name="dialog_privacy_purpose_body">Uygulama kendi oynatma listelerinizi ve IPTV kaynaklarınızı oynatır. Abonelik satmaz, kendi kullanıcı hesaplarını oluşturmaz veya ticari katalog sunmaz. Dahili demo ağ gerektirmeyen sentetik bir videodur. Yalnızca yasal erişim hakkınız olan içerik ve kimlik bilgilerini kullanın.</string>
     <string name="dialog_privacy_input_title">Sağladığınız veriler</string>
