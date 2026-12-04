@@ -9,7 +9,7 @@ trolling and disclosure of another person's private information are prohibited.
 These expectations apply to the project's repositories, issues, pull requests
 and official project communications.
 
-Report concerns privately to **alvit.work@gmail.com**, with links and context.
+Report concerns privately to **support@horustv.net**, with links and context.
 Do not publish sensitive details. The primary maintainer handles reports
 confidentially as far as practical, considers the parties' accounts and may
 remove content, issue a warning or restrict participation proportionately.
