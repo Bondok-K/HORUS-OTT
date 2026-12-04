@@ -365,7 +365,8 @@ private fun Brand() {
             Text(stringResource(R.string.library_brand_icon), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
         }
         Column {
-            Text(stringResource(R.string.library_brand_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+            // app_name is the single brand string (translatable=false), so the header follows the app name in every locale.
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
             Text(stringResource(R.string.library_brand_tagline), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
