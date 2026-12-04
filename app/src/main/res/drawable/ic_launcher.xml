@@ -1,9 +1,9 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <bitmap
-            android:src="@drawable/ic_launcher_background"
+            android:src="@drawable/raplay_icon_bg"
             android:gravity="fill"
             android:filter="true"/>
     </item>
-    <item android:drawable="@drawable/ic_launcher_foreground"/>
+    <item android:drawable="@drawable/raplay_icon_fg"/>
 </layer-list>
