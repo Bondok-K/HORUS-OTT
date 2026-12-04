@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Privātuma politika</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 2026. gada 13. septembris</string>
+    <string name="dialog_privacy_updated">RaPlay · 2026. gada 13. septembris</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Lasīt · → Aizvērt · Atpakaļ, lai atgrieztos</string>
     <string name="dialog_privacy_publisher_title">Izdevējs un saziņa</string>
-    <string name="dialog_privacy_publisher_body">OTT-play Native for Android izdod %1$s, projekts open-ott-play. Par privātumu, atbalstu un datu dzēšanu rakstiet uz %2$s. Pirms nosūtīšanas izņemiet paroles, pilnvaras, iestatījumu failus un citu konfidenciālu informāciju.</string>
+    <string name="dialog_privacy_publisher_body">RaPlay izdod %1$s. Par privātumu, atbalstu un datu dzēšanu rakstiet uz %2$s. Pirms nosūtīšanas izņemiet paroles, pilnvaras, iestatījumu failus un citu konfidenciālu informāciju.</string>
     <string name="dialog_privacy_purpose_title">Lietotnes mērķis</string>
     <string name="dialog_privacy_purpose_body">Lietotne atskaņo jūsu sarakstus un IPTV avotus. Tā nepārdod abonementus, neveido savus lietotāju kontus un nenodrošina komerciālu katalogu. Demonstrācija ir sintētisks video bez tīkla. Izmantojiet tikai saturu un piekļuves datus, kuriem drīkstat likumīgi piekļūt.</string>
     <string name="dialog_privacy_input_title">Jūsu sniegtie dati</string>
