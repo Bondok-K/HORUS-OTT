@@ -57,7 +57,7 @@ import java.util.UUID
  * Add or edit a provider account as a full-screen, login-style page.
  *
  * The form keeps the original fields, order, validation and save contract; only the
- * presentation changes: a Horus OTT branded header, a single card, and a primary
+ * presentation changes: a branded header, a single card, and a primary
  * full-width action at the bottom of the card.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -269,7 +269,7 @@ internal fun SourceEditor(
     }
 }
 
-/** Horus OTT wordmark built from text and shapes: no third-party logo or artwork. */
+/** RaPlay wordmark built from text and shapes: no third-party logo or artwork. */
 @Composable
 private fun BrandHeader() {
     Row(
@@ -282,7 +282,7 @@ private fun BrandHeader() {
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = "H",
+                text = "R",
                 color = MaterialTheme.colorScheme.onPrimary,
                 fontWeight = FontWeight.Black,
                 fontSize = 26.sp,
