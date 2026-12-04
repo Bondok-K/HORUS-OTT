@@ -116,8 +116,8 @@ internal data class PrivacyPolicySection(
 
 /** Publisher identity is configuration, shared by every translation. */
 internal data class PrivacyPublisher(
-    val name: String = "alvit",
-    val email: String = "alvit.work@gmail.com",
+    val name: String = "MB",
+    val email: String = "support@horustv.net",
 )
 
 /** Pure resource model: transport choice and publisher arguments are testable without a Context. */
