@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Палітыка прыватнасці</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 13 верасня 2026</string>
+    <string name="dialog_privacy_updated">RaPlay · 13 верасня 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Чытаць · → Закрыць · Назад — вярнуцца</string>
     <string name="dialog_privacy_publisher_title">Выдавец і сувязь</string>
-    <string name="dialog_privacy_publisher_body">Выдавец OTT-play Native for Android — %1$s, праект open-ott-play. Па пытаннях прыватнасці, падтрымкі і выдалення даных пішыце: %2$s. Перад адпраўкай выдаліце паролі, токены, файлы налад і іншыя канфідэнцыйныя звесткі.</string>
+    <string name="dialog_privacy_publisher_body">Выдавец RaPlay — %1$s, праект open-ott-play. Па пытаннях прыватнасці, падтрымкі і выдалення даных пішыце: %2$s. Перад адпраўкай выдаліце паролі, токены, файлы налад і іншыя канфідэнцыйныя звесткі.</string>
     <string name="dialog_privacy_purpose_title">Прызначэнне праграмы</string>
     <string name="dialog_privacy_purpose_body">Праграма прайграе вашы плэйлісты і крыніцы IPTV. Яна не прадае падпіскі, не стварае ўласныя ўліковыя запісы і не дае камерцыйнага каталога. Убудаваная дэманстрацыя — сінтэтычнае відэа без сеткі. Выкарыстоўвайце толькі кантэнт і ўліковыя даныя, да якіх маеце законны доступ.</string>
     <string name="dialog_privacy_input_title">Даныя, якія вы дадаяце</string>
