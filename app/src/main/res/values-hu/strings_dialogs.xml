@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Adatvédelmi szabályzat</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 2026. szeptember 13.</string>
+    <string name="dialog_privacy_updated">RaPlay · 2026. szeptember 13.</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Olvasás · → Bezárás · Vissza a visszatéréshez</string>
     <string name="dialog_privacy_publisher_title">Kiadó és kapcsolat</string>
-    <string name="dialog_privacy_publisher_body">Az OTT-play Native for Android kiadója %1$s, az open-ott-play projekt része. Adatvédelem, támogatás és adattörlés ügyében: %2$s. Küldés előtt távolítsa el a jelszavakat, tokeneket, beállításfájlokat és más bizalmas adatokat.</string>
+    <string name="dialog_privacy_publisher_body">Az RaPlay kiadója %1$s, az open-ott-play projekt része. Adatvédelem, támogatás és adattörlés ügyében: %2$s. Küldés előtt távolítsa el a jelszavakat, tokeneket, beállításfájlokat és más bizalmas adatokat.</string>
     <string name="dialog_privacy_purpose_title">Az alkalmazás célja</string>
     <string name="dialog_privacy_purpose_body">Az alkalmazás az Ön lejátszási listáit és IPTV-forrásait játssza le. Nem értékesít előfizetést, nem hoz létre saját fiókokat és nem biztosít kereskedelmi katalógust. A bemutató hálózat nélkül működő szintetikus videó. Csak jogszerűen elérhető tartalmat és hozzáférési adatokat használjon.</string>
     <string name="dialog_privacy_input_title">Megadott adatok</string>
