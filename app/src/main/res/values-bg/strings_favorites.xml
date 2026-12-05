@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Всички любими</string>
+    <string name="library_favorite_group_default">Любими %1$d</string>
+    <string name="library_rename">Преименуване</string>
+    <string name="library_favorite_title">Любимо: %1$s</string>
+</resources>
