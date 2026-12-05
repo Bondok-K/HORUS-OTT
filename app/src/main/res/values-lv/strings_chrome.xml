@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Pievienot atskaņošanas sarakstu</string>
+    <string name="key_favorites_manager">Izlases pārvaldība</string>
+    <string name="key_activation">Aktivizēšana</string>
+    <string name="activation_device_id">Ierīces ID</string>
+    <string name="activation_device_key">Ierīces atslēga</string>
+    <string name="activation_status">Statuss</string>
+    <string name="activation_not_activated">Nav aktivizēts</string>
+    <string name="activation_expires">Beidzas</string>
+    <string name="activation_remaining">Atlicis</string>
+    <string name="activation_coming_soon">Aktivizēšana drīzumā būs pieejama.</string>
+    <string name="manage_title">Pārvaldiet atskaņošanas sarakstus datorā</string>
+    <string name="manage_coming_soon">Tīmekļa portāls drīzumā būs pieejams. Tur izmantosiet šīs vērtības.</string>
+</resources>
