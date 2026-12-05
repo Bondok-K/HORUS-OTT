@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Visi mėgstami</string>
+    <string name="library_favorite_group_default">Mėgstami %1$d</string>
+    <string name="library_rename">Pervadinti</string>
+    <string name="library_favorite_title">Mėgstamas: %1$s</string>
+</resources>
