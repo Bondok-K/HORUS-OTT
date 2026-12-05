@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Pleylist qo‘shish</string>
+    <string name="key_favorites_manager">Sevimlilar menejeri</string>
+    <string name="key_activation">Faollashtirish</string>
+    <string name="activation_device_id">Qurilma ID</string>
+    <string name="activation_device_key">Qurilma kaliti</string>
+    <string name="activation_status">Holat</string>
+    <string name="activation_not_activated">Faollashtirilmagan</string>
+    <string name="activation_expires">Tugaydi</string>
+    <string name="activation_remaining">Qolgan</string>
+    <string name="activation_coming_soon">Faollashtirish tez orada qo‘shiladi.</string>
+    <string name="manage_title">Pleylistlarni kompyuterdan boshqaring</string>
+    <string name="manage_coming_soon">Veb-portal tez orada ishga tushadi. U yerda shu qiymatlardan foydalanasiz.</string>
+</resources>
