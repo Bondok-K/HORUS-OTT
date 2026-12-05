@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Προσθήκη λίστας</string>
+    <string name="key_favorites_manager">Διαχείριση αγαπημένων</string>
+    <string name="key_activation">Ενεργοποίηση</string>
+    <string name="activation_device_id">Αναγνωριστικό συσκευής</string>
+    <string name="activation_device_key">Κλειδί συσκευής</string>
+    <string name="activation_status">Κατάσταση</string>
+    <string name="activation_not_activated">Δεν έχει ενεργοποιηθεί</string>
+    <string name="activation_expires">Λήγει</string>
+    <string name="activation_remaining">Απομένουν</string>
+    <string name="activation_coming_soon">Η ενεργοποίηση έρχεται σύντομα.</string>
+    <string name="manage_title">Διαχειριστείτε τις λίστες από τον υπολογιστή σας</string>
+    <string name="manage_coming_soon">Η διαδικτυακή πύλη έρχεται σύντομα. Εκεί θα χρησιμοποιήσετε αυτές τις τιμές.</string>
+</resources>
