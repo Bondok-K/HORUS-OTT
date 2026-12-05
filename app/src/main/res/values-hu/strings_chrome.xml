@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Lejátszási lista hozzáadása</string>
+    <string name="key_favorites_manager">Kedvencek kezelése</string>
+    <string name="key_activation">Aktiválás</string>
+    <string name="activation_device_id">Eszközazonosító</string>
+    <string name="activation_device_key">Eszközkulcs</string>
+    <string name="activation_status">Állapot</string>
+    <string name="activation_not_activated">Nincs aktiválva</string>
+    <string name="activation_expires">Lejár</string>
+    <string name="activation_remaining">Hátralévő idő</string>
+    <string name="activation_coming_soon">Az aktiválás hamarosan érkezik.</string>
+    <string name="manage_title">Lejátszási listák kezelése számítógépről</string>
+    <string name="manage_coming_soon">A webes portál hamarosan érkezik. Ott ezeket az értékeket kell használnod.</string>
+</resources>

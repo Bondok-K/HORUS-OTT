@@ -9,6 +9,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,7 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import play.ott.nativeapp.R
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button as TvButton
 import androidx.tv.material3.ButtonDefaults as TvButtonDefaults
@@ -32,7 +36,7 @@ internal val OttColors = darkColorScheme(
     onPrimaryContainer = Color(0xFFF0DFAF),
     secondary = Color(0xFF8FBCB4),
     onSecondary = Color(0xFF0E2A26),
-    background = Color(0xFF12161F),
+    background = Color(0xFF0F1230),
     onBackground = Color(0xFFE8E6DF),
     surface = Color(0xFF1A2E33),
     onSurface = Color(0xFFE8E6DF),
@@ -42,9 +46,37 @@ internal val OttColors = darkColorScheme(
     error = Color(0xFFFFB4A9),
 )
 
+/** Bundled Inter (SIL OFL 1.1) so the look does not depend on a device's custom system font. */
+internal val InterFamily = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_bold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
+    Font(R.font.inter_bold, FontWeight.Black),
+)
+
+private val BaseTypography = Typography()
+internal val OttTypography = Typography(
+    displayLarge = BaseTypography.displayLarge.copy(fontFamily = InterFamily),
+    displayMedium = BaseTypography.displayMedium.copy(fontFamily = InterFamily),
+    displaySmall = BaseTypography.displaySmall.copy(fontFamily = InterFamily),
+    headlineLarge = BaseTypography.headlineLarge.copy(fontFamily = InterFamily),
+    headlineMedium = BaseTypography.headlineMedium.copy(fontFamily = InterFamily),
+    headlineSmall = BaseTypography.headlineSmall.copy(fontFamily = InterFamily),
+    titleLarge = BaseTypography.titleLarge.copy(fontFamily = InterFamily),
+    titleMedium = BaseTypography.titleMedium.copy(fontFamily = InterFamily),
+    titleSmall = BaseTypography.titleSmall.copy(fontFamily = InterFamily),
+    bodyLarge = BaseTypography.bodyLarge.copy(fontFamily = InterFamily),
+    bodyMedium = BaseTypography.bodyMedium.copy(fontFamily = InterFamily),
+    bodySmall = BaseTypography.bodySmall.copy(fontFamily = InterFamily),
+    labelLarge = BaseTypography.labelLarge.copy(fontFamily = InterFamily),
+    labelMedium = BaseTypography.labelMedium.copy(fontFamily = InterFamily),
+    labelSmall = BaseTypography.labelSmall.copy(fontFamily = InterFamily),
+)
+
 @Composable
 internal fun OttTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = OttColors, content = content)
+    MaterialTheme(colorScheme = OttColors, typography = OttTypography, content = content)
 }
 
 /** Native focus remains in Compose; a visible outline also works with physical remotes. */

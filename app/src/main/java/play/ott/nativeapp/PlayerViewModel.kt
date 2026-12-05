@@ -95,7 +95,7 @@ class PlayerViewModel internal constructor(application: Application, private val
     init {
         viewModelScope.launch {
             repository.preferences.data.collect { preferences ->
-                updateState { it.copy(favoriteIds = preferences.favorites, backgroundPlayback = preferences.backgroundPlayback) }
+                updateState { it.copy(favoriteIds = preferences.favorites, recentIds = preferences.recents, favoriteGroupNames = preferences.favoriteGroupNames, favoriteGroups = preferences.favoriteGroups, backgroundPlayback = preferences.backgroundPlayback) }
             }
         }
         viewModelScope.launch {
@@ -208,10 +208,40 @@ class PlayerViewModel internal constructor(application: Application, private val
             }
             is AppAction.ToggleFavorite -> operation {
                 repository.preferences.update {
-                    it.copy(favorites = play.ott.core.DurableSelections.toggle(it.favorites, action.entry.id))
+                    it.copy(
+                        favorites = play.ott.core.DurableSelections.toggle(it.favorites, action.entry.id),
+                        favoriteGroups = if (action.entry.id in it.favorites) it.favoriteGroups - action.entry.id else it.favoriteGroups,
+                    )
                 }
             }
-            is AppAction.Play -> play(action.entry)
+            is AppAction.ToggleFavoriteGroup -> operation {
+                repository.preferences.update { prefs ->
+                    val id = action.entry.id
+                    val current = prefs.favoriteGroups[id] ?: emptySet()
+                    val next = if (action.group in current) current - action.group else current + action.group
+                    val groups = if (next.isEmpty()) prefs.favoriteGroups - id else prefs.favoriteGroups + (id to next)
+                    val favorites = if (next.isNotEmpty() && id !in prefs.favorites) {
+                        play.ott.core.DurableSelections.toggle(prefs.favorites, id)
+                    } else prefs.favorites
+                    prefs.copy(favoriteGroups = groups, favorites = favorites)
+                }
+            }
+            is AppAction.RenameFavoriteGroup -> operation {
+                repository.preferences.update { prefs ->
+                    val name = action.name.trim().take(40)
+                    prefs.copy(favoriteGroupNames = if (name.isEmpty()) prefs.favoriteGroupNames - action.group else prefs.favoriteGroupNames + (action.group to name))
+                }
+            }
+            is AppAction.Play -> {
+                if (action.entry.kind != MediaKind.SERIES) {
+                    operation {
+                        repository.preferences.update { prefs ->
+                            prefs.copy(recents = (listOf(action.entry.id) + prefs.recents.filter { it != action.entry.id }).take(20))
+                        }
+                    }
+                }
+                play(action.entry)
+            }
             is AppAction.OpenEpg -> {
                 detailJob?.cancel()
                 updateState { it.copy(epgEntry = action.entry, programmes = emptyList()) }

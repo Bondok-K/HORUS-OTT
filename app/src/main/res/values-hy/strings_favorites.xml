@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Բոլոր ընտրյալները</string>
+    <string name="library_favorite_group_default">Ընտրյալներ %1$d</string>
+    <string name="library_rename">Վերանվանել</string>
+    <string name="library_favorite_title">Ընտրյալ՝ %1$s</string>
+</resources>

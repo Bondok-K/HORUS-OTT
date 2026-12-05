@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Adaugă playlist</string>
+    <string name="key_favorites_manager">Manager favorite</string>
+    <string name="key_activation">Activare</string>
+    <string name="activation_device_id">ID dispozitiv</string>
+    <string name="activation_device_key">Cheie dispozitiv</string>
+    <string name="activation_status">Stare</string>
+    <string name="activation_not_activated">Neactivat</string>
+    <string name="activation_expires">Expiră</string>
+    <string name="activation_remaining">Rămas</string>
+    <string name="activation_coming_soon">Activarea va fi disponibilă în curând.</string>
+    <string name="manage_title">Gestionează playlisturile de pe computer</string>
+    <string name="manage_coming_soon">Portalul web va fi disponibil în curând. Acolo vei folosi aceste valori.</string>
+</resources>

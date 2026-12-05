@@ -4,7 +4,7 @@ Prepared on **2026-09-13**, updated **2026-09-14**, for package **`play.ott.foss
 
 **Current Console status, 2026-09-14:** authenticated inspection showed **Create app enabled**, contact-phone verification complete, and no app records. The account-verification gate observed on 2026-09-13 is historical and no longer prevents app creation. App creation, upload, app-content declarations and submission remain to be completed; an enabled button does not establish production-access eligibility or app approval.
 
-Publisher: **alvit**. Support/privacy: **alvit.work@gmail.com**. Privacy-policy field: **https://astral-oasis-sbqd.here.now/**. Listing copy and graphics are in [store](../store/README.md). The Native repository is private; do not use its source or issue URLs as publicly accessible listing or reviewer resources.
+Publisher: **MB**. Support/privacy: **support@horustv.net**. Privacy-policy field: **https://astral-oasis-sbqd.here.now/**. Listing copy and graphics are in [store](../store/README.md). The Native repository is private; do not use its source or issue URLs as publicly accessible listing or reviewer resources.
 
 ## App access / sign-in details
 

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Oynatma listesi ekle</string>
+    <string name="key_favorites_manager">Favori yöneticisi</string>
+    <string name="key_activation">Etkinleştirme</string>
+    <string name="activation_device_id">Cihaz kimliği</string>
+    <string name="activation_device_key">Cihaz anahtarı</string>
+    <string name="activation_status">Durum</string>
+    <string name="activation_not_activated">Etkinleştirilmedi</string>
+    <string name="activation_expires">Bitiş</string>
+    <string name="activation_remaining">Kalan</string>
+    <string name="activation_coming_soon">Etkinleştirme yakında geliyor.</string>
+    <string name="manage_title">Oynatma listelerini bilgisayardan yönetin</string>
+    <string name="manage_coming_soon">Web portalı yakında geliyor. Bu değerleri orada kullanacaksınız.</string>
+</resources>

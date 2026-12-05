@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Ավելացնել փլեյլիստ</string>
+    <string name="key_favorites_manager">Ընտրյալների կառավարում</string>
+    <string name="key_activation">Ակտիվացում</string>
+    <string name="activation_device_id">Սարքի ID</string>
+    <string name="activation_device_key">Սարքի բանալի</string>
+    <string name="activation_status">Կարգավիճակ</string>
+    <string name="activation_not_activated">Ակտիվացված չէ</string>
+    <string name="activation_expires">Ավարտվում է</string>
+    <string name="activation_remaining">Մնացել է</string>
+    <string name="activation_coming_soon">Ակտիվացումը շուտով կլինի։</string>
+    <string name="manage_title">Կառավարեք փլեյլիստները համակարգչից</string>
+    <string name="manage_coming_soon">Վեբ պորտալը շուտով կլինի։ Այնտեղ կօգտագործեք այս արժեքները։</string>
+</resources>

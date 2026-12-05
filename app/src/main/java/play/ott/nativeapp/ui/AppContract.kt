@@ -11,6 +11,9 @@ data class AppUiState(
     val selectedSourceId: String? = null,
     val entries: List<MediaEntry> = emptyList(),
     val favoriteIds: Set<String> = emptySet(),
+    val recentIds: List<String> = emptyList(),
+    val favoriteGroupNames: Map<Int, String> = emptyMap(),
+    val favoriteGroups: Map<String, Set<Int>> = emptyMap(),
     val epgEntry: MediaEntry? = null,
     val programmes: List<Programme> = emptyList(),
     val seriesEntry: MediaEntry? = null,
@@ -30,6 +33,8 @@ sealed interface AppAction {
     data class DeleteSource(val sourceId: String) : AppAction
     data object Refresh : AppAction
     data class ToggleFavorite(val entry: MediaEntry) : AppAction
+    data class ToggleFavoriteGroup(val entry: MediaEntry, val group: Int) : AppAction
+    data class RenameFavoriteGroup(val group: Int, val name: String) : AppAction
     data class Play(val entry: MediaEntry) : AppAction
     data class OpenEpg(val entry: MediaEntry) : AppAction
     data class PlayProgramme(val entry: MediaEntry, val programme: Programme) : AppAction

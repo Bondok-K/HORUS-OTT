@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Maxfiylik siyosati</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 2026-yil 13-sentabr</string>
+    <string name="dialog_privacy_updated">RaPlay · 2026-yil 13-sentabr</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ O‘qish · → Yopish · Qaytish uchun Orqaga</string>
     <string name="dialog_privacy_publisher_title">Nashriyotchi va aloqa</string>
-    <string name="dialog_privacy_publisher_body">OTT-play Native for Android nashriyotchisi — %1$s, open-ott-play loyihasi. Maxfiylik, yordam va ma’lumotlarni o‘chirish uchun %2$s manziliga yozing. Material yuborishdan oldin parollar, tokenlar, sozlama fayllari va boshqa maxfiy ma’lumotlarni olib tashlang.</string>
+    <string name="dialog_privacy_publisher_body">RaPlay nashriyotchisi — %1$s. Maxfiylik, yordam va ma’lumotlarni o‘chirish uchun %2$s manziliga yozing. Material yuborishdan oldin parollar, tokenlar, sozlama fayllari va boshqa maxfiy ma’lumotlarni olib tashlang.</string>
     <string name="dialog_privacy_purpose_title">Ilovaning vazifasi</string>
     <string name="dialog_privacy_purpose_body">Ilova sizning pleylistlaringiz va IPTV manbalaringizni ijro etadi. U obuna sotmaydi, o‘z foydalanuvchi hisoblarini yaratmaydi va tijoriy katalog bermaydi. Namoyish — tarmoqsiz ishlaydigan sun’iy video. Faqat qonuniy kirish huquqingiz bo‘lgan kontent va hisob ma’lumotlaridan foydalaning.</string>
     <string name="dialog_privacy_input_title">Siz kiritadigan ma’lumotlar</string>

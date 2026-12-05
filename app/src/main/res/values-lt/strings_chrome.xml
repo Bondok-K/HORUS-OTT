@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Pridėti grojaraštį</string>
+    <string name="key_favorites_manager">Mėgstamų valdymas</string>
+    <string name="key_activation">Aktyvinimas</string>
+    <string name="activation_device_id">Įrenginio ID</string>
+    <string name="activation_device_key">Įrenginio raktas</string>
+    <string name="activation_status">Būsena</string>
+    <string name="activation_not_activated">Neaktyvuota</string>
+    <string name="activation_expires">Galioja iki</string>
+    <string name="activation_remaining">Liko</string>
+    <string name="activation_coming_soon">Aktyvinimas bus pasiekiamas netrukus.</string>
+    <string name="manage_title">Tvarkykite grojaraščius kompiuteryje</string>
+    <string name="manage_coming_soon">Svetainės portalas bus pasiekiamas netrukus. Ten naudosite šias reikšmes.</string>
+</resources>

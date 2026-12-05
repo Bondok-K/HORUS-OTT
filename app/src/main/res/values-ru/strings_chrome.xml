@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Добавить плейлист</string>
+    <string name="key_favorites_manager">Управление избранным</string>
+    <string name="key_activation">Активация</string>
+    <string name="activation_device_id">ID устройства</string>
+    <string name="activation_device_key">Ключ устройства</string>
+    <string name="activation_status">Статус</string>
+    <string name="activation_not_activated">Не активировано</string>
+    <string name="activation_expires">Истекает</string>
+    <string name="activation_remaining">Осталось</string>
+    <string name="activation_coming_soon">Активация скоро появится.</string>
+    <string name="manage_title">Управляйте плейлистами с компьютера</string>
+    <string name="manage_coming_soon">Веб-портал скоро появится. Там вы будете использовать эти значения.</string>
+</resources>

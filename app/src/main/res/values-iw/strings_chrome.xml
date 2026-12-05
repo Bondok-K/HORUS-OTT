@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">הוספת רשימת השמעה</string>
+    <string name="key_favorites_manager">ניהול מועדפים</string>
+    <string name="key_activation">הפעלה</string>
+    <string name="activation_device_id">מזהה מכשיר</string>
+    <string name="activation_device_key">מפתח מכשיר</string>
+    <string name="activation_status">סטטוס</string>
+    <string name="activation_not_activated">לא מופעל</string>
+    <string name="activation_expires">תוקף עד</string>
+    <string name="activation_remaining">נותר</string>
+    <string name="activation_coming_soon">ההפעלה תהיה זמינה בקרוב.</string>
+    <string name="manage_title">ניהול רשימות השמעה מהמחשב</string>
+    <string name="manage_coming_soon">פורטל האינטרנט יהיה זמין בקרוב. שם תשתמשו בערכים האלה.</string>
+</resources>

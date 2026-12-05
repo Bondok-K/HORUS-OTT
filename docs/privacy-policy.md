@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-09-13
 
-Published by **alvit**, as part of the open-ott-play project. For privacy, support or data-deletion inquiries, contact [alvit.work@gmail.com](mailto:alvit.work@gmail.com).
+Published by **MB**. For privacy, support or data-deletion inquiries, contact [support@horustv.net](mailto:support@horustv.net).
 
 This policy covers **OTT-play Native for Android** (`play.ott.foss.nativeapp`), its signed preview (`play.ott.foss.nativeapp.preview`), and the separate HTTP-compatible sideload distribution (`play.ott.foss.nativeapp.full`). The app includes an offline copy under **Privacy policy / Политика конфиденциальности** on the welcome screen and in settings. The offline copy explains the network behavior of the installed distribution.
 
@@ -56,7 +56,7 @@ In **Sources**, you can remove a source together with its saved credentials, cat
 
 Exported files and copies you shared must be deleted separately. Clearing local app data does not delete provider accounts or information already received by a provider, license server, storage provider or support service. Contact the relevant operator about its retention and deletion practices. This app does not create a publisher-operated account requiring an account-deletion flow.
 
-If you contact support, the information you choose to send is separate from app-local storage. For inquiries about deleting support correspondence, contact [alvit.work@gmail.com](mailto:alvit.work@gmail.com). Data held by a third-party service is also subject to that service's available deletion controls and policies.
+If you contact support, the information you choose to send is separate from app-local storage. For inquiries about deleting support correspondence, contact [support@horustv.net](mailto:support@horustv.net). Data held by a third-party service is also subject to that service's available deletion controls and policies.
 
 ## Advertising, analytics and diagnostics
 
@@ -76,4 +76,4 @@ The public copy of this page is hosted by here.now. Opening the website sends or
 
 This policy may be updated as app behavior changes. Material updates change the date above.
 
-- Publisher / privacy / support: [alvit.work@gmail.com](mailto:alvit.work@gmail.com)
+- Publisher / privacy / support: [support@horustv.net](mailto:support@horustv.net)

@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Політика конфіденційності</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 13 вересня 2026</string>
+    <string name="dialog_privacy_updated">RaPlay · 13 вересня 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Читати · → Закрити · Назад — повернутися</string>
     <string name="dialog_privacy_publisher_title">Видавець і зв’язок</string>
-    <string name="dialog_privacy_publisher_body">Видавець OTT-play Native for Android — %1$s, проєкт open-ott-play. З питань конфіденційності, підтримки та видалення даних звертайтеся: %2$s. Перед надсиланням матеріалів видаліть паролі, токени, файли налаштувань та інші конфіденційні дані.</string>
+    <string name="dialog_privacy_publisher_body">Видавець RaPlay — %1$s. З питань конфіденційності, підтримки та видалення даних звертайтеся: %2$s. Перед надсиланням матеріалів видаліть паролі, токени, файли налаштувань та інші конфіденційні дані.</string>
     <string name="dialog_privacy_purpose_title">Призначення застосунку</string>
     <string name="dialog_privacy_purpose_body">Застосунок відтворює ваші плейлисти та джерела IPTV. Він не продає підписки, не створює власних облікових записів і не надає комерційного каталогу. Вбудоване демо — синтетичне відео без мережі. Використовуйте лише контент і облікові дані, до яких маєте законний доступ.</string>
     <string name="dialog_privacy_input_title">Дані, які ви додаєте</string>

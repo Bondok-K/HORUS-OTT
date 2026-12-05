@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">כל המועדפים</string>
+    <string name="library_favorite_group_default">מועדפים %1$d</string>
+    <string name="library_rename">שינוי שם</string>
+    <string name="library_favorite_title">מועדף: %1$s</string>
+</resources>

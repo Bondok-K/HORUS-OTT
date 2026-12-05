@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Додати плейлист</string>
+    <string name="key_favorites_manager">Керування вибраним</string>
+    <string name="key_activation">Активація</string>
+    <string name="activation_device_id">ID пристрою</string>
+    <string name="activation_device_key">Ключ пристрою</string>
+    <string name="activation_status">Статус</string>
+    <string name="activation_not_activated">Не активовано</string>
+    <string name="activation_expires">Спливає</string>
+    <string name="activation_remaining">Залишилось</string>
+    <string name="activation_coming_soon">Активація скоро з’явиться.</string>
+    <string name="manage_title">Керуйте плейлистами з комп’ютера</string>
+    <string name="manage_coming_soon">Вебпортал скоро з’явиться. Там ви використаєте ці значення.</string>
+</resources>

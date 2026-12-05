@@ -75,10 +75,10 @@
     <string name="dialog_source_kind_xtream">Xtream</string>
     <string name="dialog_source_kind_stalker">Stalker</string>
     <string name="dialog_privacy_title">Política de privacidade</string>
-    <string name="dialog_privacy_updated">OTT-play Native for Android · 13 de setembro de 2026</string>
+    <string name="dialog_privacy_updated">RaPlay · 13 de setembro de 2026</string>
     <string name="dialog_privacy_remote_hint">↑ ↓ Ler · → Fechar · Voltar para regressar</string>
     <string name="dialog_privacy_publisher_title">Editor e contacto</string>
-    <string name="dialog_privacy_publisher_body">OTT-play Native for Android é publicado por %1$s, projeto open-ott-play. Para privacidade, apoio e eliminação de dados, contacte %2$s. Remova palavras-passe, tokens, ficheiros de definições e outras informações confidenciais antes de enviar material ao apoio.</string>
+    <string name="dialog_privacy_publisher_body">RaPlay é publicado por %1$s. Para privacidade, apoio e eliminação de dados, contacte %2$s. Remova palavras-passe, tokens, ficheiros de definições e outras informações confidenciais antes de enviar material ao apoio.</string>
     <string name="dialog_privacy_purpose_title">Finalidade da aplicação</string>
     <string name="dialog_privacy_purpose_body">A aplicação reproduz as suas listas e fontes IPTV. Não vende subscrições, não cria contas próprias nem fornece um catálogo comercial. A demonstração é um vídeo sintético que funciona sem rede. Use apenas conteúdos e credenciais aos quais tenha acesso legal.</string>
     <string name="dialog_privacy_input_title">Dados fornecidos</string>

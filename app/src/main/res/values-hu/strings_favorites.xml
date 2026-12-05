@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Összes kedvenc</string>
+    <string name="library_favorite_group_default">Kedvencek %1$d</string>
+    <string name="library_rename">Átnevezés</string>
+    <string name="library_favorite_title">Kedvenc: %1$s</string>
+</resources>

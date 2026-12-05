@@ -6,6 +6,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -33,6 +34,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -87,6 +89,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.media3.session.MediaController
 import coil.compose.AsyncImage
 import play.ott.nativeapp.R
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import play.ott.nativeapp.core.MediaEntry
 import play.ott.nativeapp.core.MediaKind
 import play.ott.nativeapp.core.SourceConfig
@@ -114,11 +119,17 @@ fun OttNativeApp(
     val isTv = configuration.uiMode and Configuration.UI_MODE_TYPE_MASK == Configuration.UI_MODE_TYPE_TELEVISION
     val keyToCatalog = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
     var tab by rememberSaveable { mutableStateOf(LibraryTab.LIVE) }
+    var showHome by rememberSaveable { mutableStateOf(true) }
+    var favGroup by rememberSaveable { mutableStateOf<Int?>(null) }
+    var renameGroup by remember { mutableStateOf<Int?>(null) }
+    var pickerEntry by remember { mutableStateOf<MediaEntry?>(null) }
     var search by rememberSaveable { mutableStateOf("") }
     var group by rememberSaveable(state.selectedSourceId, tab) { mutableStateOf("") }
     var showSources by rememberSaveable { mutableStateOf(false) }
     var showSettings by rememberSaveable { mutableStateOf(false) }
     var showPrivacy by rememberSaveable { mutableStateOf(false) }
+    var showActivation by rememberSaveable { mutableStateOf(false) }
+    var showManage by rememberSaveable { mutableStateOf(false) }
     var sourceEditorOpen by rememberSaveable { mutableStateOf(false) }
     var sourceEditorId by rememberSaveable { mutableStateOf<String?>(null) }
     var fullscreen by rememberSaveable { mutableStateOf(false) }
@@ -129,13 +140,14 @@ fun OttNativeApp(
     LaunchedEffect(selectedSource?.id) {
         if (selectedSource?.kind == SourceKind.LOCAL) { tab = LibraryTab.MOVIES; search = "" }
     }
-    val tabEntries = remember(state.entries, state.favoriteIds, tab) {
+    val tabEntries = remember(state.entries, state.favoriteIds, state.favoriteGroups, favGroup, tab) {
+        val fg = favGroup
         state.entries.filter { entry ->
             when (tab) {
                 LibraryTab.LIVE -> entry.kind == MediaKind.LIVE
                 LibraryTab.MOVIES -> entry.kind == MediaKind.MOVIE
                 LibraryTab.SERIES -> entry.kind == MediaKind.SERIES
-                LibraryTab.FAVORITES -> entry.id in state.favoriteIds
+                LibraryTab.FAVORITES -> entry.id in state.favoriteIds && (fg == null || fg == 0 || fg in (state.favoriteGroups[entry.id] ?: emptySet()))
             }
         }
     }
@@ -148,6 +160,11 @@ fun OttNativeApp(
     val visibleEntries = remember(tabEntries, search, group) {
         tabEntries.filter { (group.isBlank() || it.group == group) && (search.isBlank() || it.name.contains(search, ignoreCase = true) || it.group.contains(search, ignoreCase = true)) }
     }
+    LaunchedEffect(tab) { if (tab != LibraryTab.FAVORITES) favGroup = null }
+    val recentEntries = remember(state.recentIds, state.entries) {
+        state.recentIds.mapNotNull { id -> state.entries.firstOrNull { it.id == id } }.take(3)
+    }
+    val groupCounts = remember(tabEntries) { tabEntries.groupingBy { it.group }.eachCount() }
     val railFocus = remember { FocusRequester() }
     val welcomeFocus = remember { FocusRequester() }
     val catalogFocus = remember { FocusRequester() }
@@ -193,9 +210,22 @@ fun OttNativeApp(
     BackHandler(enabled = state.playingEntry != null && state.epgEntry == null && state.seriesEntry == null && !showSources && !showSettings && !showPrivacy && !sourceEditorOpen) {
         if (fullscreen) fullscreen = false else onAction(AppAction.StopPlayback)
     }
+    BackHandler(enabled = !showHome && state.sources.isNotEmpty() && state.playingEntry == null && state.epgEntry == null && state.seriesEntry == null && !showSources && !showSettings && !showPrivacy && !sourceEditorOpen) { showHome = true }
+    val barOnHome = showHome && state.sources.isNotEmpty()
     OttTheme {
         Surface(modifier = Modifier.tvRemoteInput().fillMaxSize().then(if (inPictureInPicture) Modifier else Modifier.safeDrawingPadding()), color = MaterialTheme.colorScheme.background) {
-            Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().onPreviewKeyEvent { event ->
+                val native = event.nativeKeyEvent
+                if (event.type != KeyEventType.KeyDown || native.repeatCount != 0 || fullscreen || inPictureInPicture || state.sources.isEmpty()) false
+                else when (native.keyCode) {
+                    android.view.KeyEvent.KEYCODE_PROG_RED -> { sourceEditorId = null; sourceEditorOpen = true; true }
+                    android.view.KeyEvent.KEYCODE_PROG_GREEN -> { tab = LibraryTab.FAVORITES; favGroup = null; showHome = false; true }
+                    android.view.KeyEvent.KEYCODE_PROG_YELLOW -> { showSettings = true; true }
+                    android.view.KeyEvent.KEYCODE_PROG_BLUE -> { onAction(AppAction.Refresh); true }
+                    android.view.KeyEvent.KEYCODE_INFO -> { showActivation = true; true }
+                    else -> false
+                }
+            }) {
                 if ((fullscreen || inPictureInPicture) && state.playingEntry != null) {
                     NativePlayerPane(state.playingEntry, controller, true, { fullscreen = false }, onPictureInPicture,
                         { onAction(AppAction.StopPlayback) }, { onAction(AppAction.Play(state.playingEntry)) },
@@ -204,13 +234,13 @@ fun OttNativeApp(
                 } else {
                     BoxWithConstraints(Modifier.fillMaxSize()) {
                         val wide = isTv || maxWidth >= 840.dp
-                        Row(Modifier.fillMaxSize().padding(if (isTv) 28.dp else 16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                        Row(Modifier.fillMaxSize().padding(if (isTv) PaddingValues(start = 28.dp, top = 28.dp, end = 28.dp, bottom = if (barOnHome) 72.dp else 56.dp) else PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = if (barOnHome) 72.dp else 16.dp)), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                             if (wide) {
                                 Column(Modifier.width(188.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    Brand()
+                                    Brand { showHome = true }
                                     Spacer(Modifier.height(18.dp))
                                     LibraryTab.entries.forEach { option ->
-                                        ActionButton(stringResource(option.title), { tab = option }, Modifier.fillMaxWidth()
+                                        ActionButton(stringResource(option.title), { tab = option; showHome = false }, Modifier.fillMaxWidth()
                                             .testTag("library-tab-${option.name}")
                                             .then(if (tab == option) Modifier.focusRequester(railFocus) else Modifier)
                                             .onPreviewKeyEvent { event ->
@@ -239,7 +269,7 @@ fun OttNativeApp(
                             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 if (!wide) {
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                        Box(Modifier.weight(1f)) { Brand() }
+                                        Box(Modifier.weight(1f)) { Brand { showHome = true } }
                                         ActionButton(stringResource(R.string.library_sources), { showSources = true }, compact = true)
                                         ActionButton(stringResource(R.string.library_more), { showSettings = true }, Modifier.testTag("open-settings"), compact = true)
                                     }
@@ -255,7 +285,26 @@ fun OttNativeApp(
                                         onPrivacy = { showPrivacy = true },
                                         initialFocus = welcomeFocus,
                                     )
+                                } else if (showHome) {
+                                    HomeTiles(
+                                        modifier = Modifier.weight(1f),
+                                        sourceName = selectedSource?.name ?: "",
+                                        live = state.entries.count { it.kind == MediaKind.LIVE },
+                                        movies = state.entries.count { it.kind == MediaKind.MOVIE },
+                                        series = state.entries.count { it.kind == MediaKind.SERIES },
+                                        favorites = state.favoriteIds.size,
+                                        recents = recentEntries,
+                                        onPlay = { entry -> onAction(AppAction.Play(entry)) },
+                                        busy = state.isBusy,
+                                        loadingMessage = state.loadingMessage,
+                                        onOpen = { option -> tab = option; showHome = false },
+                                        wide = wide,
+                                    )
+                                } else if (tab == LibraryTab.FAVORITES && favGroup == null) {
+                                    LibraryHeader(stringResource(tab.heading), selectedSource, state.sources, onAction, state.isBusy)
+                                    FavoriteGroups(Modifier.weight(1f), state, { favGroup = it }, { renameGroup = it })
                                 } else {
+                                    if (tab == LibraryTab.FAVORITES) ActionButton(stringResource(R.string.library_tab_favorites), { favGroup = null }, compact = true)
                                     LibraryHeader(stringResource(tab.heading), selectedSource, state.sources, onAction, state.isBusy)
                                     if (selectedSource?.kind == SourceKind.LOCAL) {
                                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -278,11 +327,13 @@ fun OttNativeApp(
                                         }
                                     }
                                     if (!wide) {
-                                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            items(LibraryTab.entries) { option ->
-                                                ActionButton(stringResource(option.title), { tab = option }, selected = tab == option, compact = true)
+                                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                            LibraryTab.entries.filter { it != LibraryTab.FAVORITES }.forEach { option ->
+                                                ActionButton(stringResource(option.title), { tab = option; showHome = false }, Modifier.weight(1f).heightIn(min = 64.dp).testTag("library-card-${option.name}"), selected = tab == option)
                                             }
                                         }
+                                        if (tab == LibraryTab.FAVORITES) Text(stringResource(LibraryTab.FAVORITES.title), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelLarge)
+                                        else ActionButton(stringResource(LibraryTab.FAVORITES.title), { tab = LibraryTab.FAVORITES; showHome = false }, compact = true)
                                     }
                                     OutlinedTextField(
                                         value = search, onValueChange = { search = it }, singleLine = true,
@@ -293,8 +344,8 @@ fun OttNativeApp(
                                     )
                                     if (groups.isNotEmpty()) {
                                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                            item { FilterChip(selected = group.isBlank(), onClick = { group = "" }, label = { Text(stringResource(R.string.library_all_groups)) }) }
-                                            items(groups) { name -> FilterChip(selected = group == name, onClick = { group = name }, label = { Text(name) }, modifier = Modifier.testTag("library-group-$name")) }
+                                            item { FilterChip(selected = group.isBlank(), onClick = { group = "" }, label = { Text(stringResource(R.string.library_all_groups) + " · " + tabEntries.size) }) }
+                                            items(groups) { name -> FilterChip(selected = group == name, onClick = { group = name }, label = { Text(name + " · " + (groupCounts[name] ?: 0)) }, modifier = Modifier.testTag("library-group-$name")) }
                                         }
                                     }
                                     if (state.isBusy) {
@@ -318,7 +369,8 @@ fun OttNativeApp(
                                             contentPadding = PaddingValues(bottom = 24.dp),
                                         ) {
                                             items(visibleEntries, key = { it.id }) { entry ->
-                                                MediaCard(entry, entry.id in state.favoriteIds, state.playingEntry?.id == entry.id, onAction,
+                                                MediaCard(entry, entry.id in state.favoriteIds, state.playingEntry?.id == entry.id, onAction, onFavorite = { pickerEntry = it },
+                                                    modifier = 
                                                     Modifier.then(if (entry.id == focusEntryId) Modifier.focusRequester(catalogFocus) else Modifier)
                                                         .onFocusChanged { if (it.hasFocus) lastFocusedEntryId = entry.id })
                                             }
@@ -329,14 +381,40 @@ fun OttNativeApp(
                         }
                     }
                 }
+                if (barOnHome && !fullscreen && !inPictureInPicture) {
+                    KeyBar(
+                        onAdd = { sourceEditorId = null; sourceEditorOpen = true },
+                        onFavorites = { tab = LibraryTab.FAVORITES; favGroup = null; showHome = false },
+                        onSettings = { showSettings = true },
+                        onRefresh = { onAction(AppAction.Refresh) },
+                        onActivation = { showActivation = true },
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
+                } else if (isTv && !fullscreen && !inPictureInPicture) {
+                    Text(
+                        stringResource(R.string.library_remote_hint),
+                        Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0xCC0B0E24)).padding(vertical = 10.dp),
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                    )
+                }
                 SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(16.dp))
             }
+        }
+        pickerEntry?.let { entry ->
+            FavoritePickerDialog(entry, state, onAction) { pickerEntry = null }
+        }
+        renameGroup?.let { group ->
+            RenameGroupDialog(group, state.favoriteGroupNames[group] ?: stringResource(R.string.library_favorite_group_default, group), { name ->
+                onAction(AppAction.RenameFavoriteGroup(group, name)); renameGroup = null
+            }) { renameGroup = null }
         }
         if (showSources) {
             SourcesDialog(state, onAction, onDismiss = { showSources = false }, onEdit = { source ->
                 sourceEditorId = source?.id; sourceEditorOpen = true
             })
         }
+        if (showActivation && !showManage) ActivationDialog({ showActivation = false }, { showManage = true })
+        if (showManage) ManagePlaylistsDialog { showManage = false }
         if (showSettings && !showPrivacy) SettingsDialog(state, onAction, onPrivacy = { showPrivacy = true }) { showSettings = false }
         if (showPrivacy) PrivacyPolicyDialog { showPrivacy = false }
         if (sourceEditorOpen) {
@@ -359,16 +437,147 @@ fun OttNativeApp(
 }
 
 @Composable
-private fun Brand() {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(Modifier.size(32.dp).background(MaterialTheme.colorScheme.primary, RoundedCornerShape(10.dp)), contentAlignment = Alignment.Center) {
-            Text(stringResource(R.string.library_brand_icon), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
-        }
+private fun BrandMark(size: androidx.compose.ui.unit.Dp) {
+    Box(Modifier.size(size)) {
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.raplay_icon_bg), null, Modifier.fillMaxSize())
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(R.drawable.raplay_icon_fg), null, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun Brand(onClick: () -> Unit = {}) {
+    Row(Modifier.clickable(onClick = onClick), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        BrandMark(40.dp)
         Column {
-            Text(stringResource(R.string.library_brand_name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+            // app_name is the single brand string (translatable=false), so the header follows the app name in every locale.
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             Text(stringResource(R.string.library_brand_tagline), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
+}
+
+@Composable
+private fun HomeTile(title: String, subtitle: String?, onClick: () -> Unit, modifier: Modifier = Modifier, highlight: Boolean = false) {
+    Card(
+        onClick = onClick,
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = if (highlight) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
+        border = if (highlight) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
+    ) {
+        Column(Modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.Bottom) {
+            Text(title, style = if (highlight) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (highlight) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+            if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun HomeTiles(
+    modifier: Modifier, sourceName: String, live: Int, movies: Int, series: Int, favorites: Int, recents: List<MediaEntry>, onPlay: (MediaEntry) -> Unit, busy: Boolean, loadingMessage: String,
+    onOpen: (LibraryTab) -> Unit, wide: Boolean,
+) {
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 1100.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(sourceName, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(rememberClockText(), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (busy) {
+                LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (loadingMessage.isNotBlank()) Text(loadingMessage, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            val tiles = listOf(
+                Triple(LibraryTab.LIVE, live, "home-tile-LIVE"),
+                Triple(LibraryTab.MOVIES, movies, "home-tile-MOVIES"),
+                Triple(LibraryTab.SERIES, series, "home-tile-SERIES"),
+                Triple(LibraryTab.FAVORITES, favorites, "home-tile-FAVORITES"),
+            )
+            val perRow = if (wide) 4 else 2
+            val tileHeight = if (wide) 200.dp else 120.dp
+            tiles.chunked(perRow).forEach { rowTiles ->
+                Row(Modifier.fillMaxWidth().height(tileHeight), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    rowTiles.forEach { (option, count, tag) ->
+                        HomeTile(stringResource(option.title), pluralStringResource(R.plurals.library_entry_count, count, count), { onOpen(option) },
+                            Modifier.weight(1f).fillMaxHeight().testTag(tag), highlight = option == LibraryTab.LIVE)
+                    }
+                }
+            }
+            if (recents.isNotEmpty()) {
+                Text(stringResource(R.string.library_recently_played), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                recents.forEach { entry ->
+                    HomeTile(entry.name, null, { onPlay(entry) }, Modifier.fillMaxWidth().height(56.dp))
+                }
+            }
+            HomeStatusStrip()
+            Spacer(Modifier.height(16.dp))
+        }
+    }
+}
+
+@Composable
+private fun favoriteGroupLabel(state: AppUiState, group: Int): String =
+    if (group == 0) stringResource(R.string.library_all_favorites)
+    else state.favoriteGroupNames[group] ?: stringResource(R.string.library_favorite_group_default, group)
+
+@Composable
+private fun FavoriteGroups(modifier: Modifier, state: AppUiState, onOpen: (Int) -> Unit, onRename: (Int) -> Unit) {
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        for (group in 0..9) {
+            val count = if (group == 0) state.favoriteIds.size else state.favoriteGroups.count { group in it.value }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Card(
+                    onClick = { onOpen(group) },
+                    modifier = Modifier.weight(1f).height(60.dp).testTag("favorite-group-$group"),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(containerColor = if (group == 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
+                ) {
+                    Row(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(favoriteGroupLabel(state, group), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Box(Modifier.size(32.dp).background(MaterialTheme.colorScheme.background, CircleShape), contentAlignment = Alignment.Center) {
+                            Text(count.toString(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+                if (group > 0) ActionButton(stringResource(R.string.library_rename), { onRename(group) }, Modifier.testTag("favorite-rename-$group"), compact = true)
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun FavoritePickerDialog(entry: MediaEntry, state: AppUiState, onAction: (AppAction) -> Unit, onDismiss: () -> Unit) {
+    val member = state.favoriteGroups[entry.id] ?: emptySet()
+    AlertDialog(
+        modifier = Modifier.tvRemoteInput(),
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.library_favorite_title, entry.name), maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        text = {
+            Column(Modifier.heightIn(max = 460.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                ActionButton((if (entry.id in state.favoriteIds) "♥ " else "") + stringResource(R.string.library_all_favorites), { onAction(AppAction.ToggleFavorite(entry)) },
+                    Modifier.fillMaxWidth().testTag("favorite-pick-0"), selected = entry.id in state.favoriteIds, compact = true)
+                for (group in 1..9) {
+                    ActionButton((if (group in member) "♥ " else "") + favoriteGroupLabel(state, group), { onAction(AppAction.ToggleFavoriteGroup(entry, group)) },
+                        Modifier.fillMaxWidth().testTag("favorite-pick-$group"), selected = group in member, compact = true)
+                }
+            }
+        },
+        confirmButton = { ActionButton(stringResource(R.string.dialog_close), onDismiss) },
+    )
+}
+
+@Composable
+private fun RenameGroupDialog(group: Int, current: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
+    var text by remember(group) { mutableStateOf(current) }
+    AlertDialog(
+        modifier = Modifier.tvRemoteInput(),
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.library_rename)) },
+        text = { OutlinedTextField(value = text, onValueChange = { text = it.take(40) }, singleLine = true, modifier = Modifier.fillMaxWidth().testTag("favorite-rename-field")) },
+        confirmButton = { ActionButton(stringResource(R.string.dialog_done), { onSave(text) }, selected = true) },
+        dismissButton = { ActionButton(stringResource(R.string.dialog_cancel), onDismiss) },
+    )
 }
 
 @Composable
@@ -392,26 +601,31 @@ private fun LibraryHeader(title: String, source: SourceConfig?, sources: List<So
 
 @Composable
 private fun Welcome(modifier: Modifier, onAdd: () -> Unit, onImport: () -> Unit, onLocalFolder: () -> Unit, onLocalFiles: () -> Unit, onDemo: () -> Unit, onPrivacy: () -> Unit, initialFocus: FocusRequester) {
-    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.Start) {
-        Text(stringResource(R.string.library_welcome_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-        Spacer(Modifier.height(20.dp))
-        Text(stringResource(R.string.library_welcome_heading), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        Spacer(Modifier.height(16.dp))
-        Text(stringResource(R.string.library_welcome_description), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(28.dp))
-        ActionButton(stringResource(R.string.library_add_source), onAdd, Modifier.focusRequester(initialFocus).testTag("welcome-add-source"), selected = true)
-        Spacer(Modifier.height(8.dp))
-        ActionButton(stringResource(R.string.library_open_m3u), onImport)
-        Spacer(Modifier.height(8.dp))
-        ActionButton(stringResource(R.string.local_add_folder), onLocalFolder)
-        Spacer(Modifier.height(8.dp))
-        ActionButton(stringResource(R.string.local_add_files), onLocalFiles)
-        Spacer(Modifier.height(8.dp))
-        ActionButton(stringResource(R.string.library_try_demo), onDemo)
-        Spacer(Modifier.height(20.dp))
-        Text(stringResource(R.string.library_demo_description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Spacer(Modifier.height(12.dp))
-        ActionButton(stringResource(R.string.library_privacy_policy), onPrivacy, Modifier.testTag("welcome-privacy"), compact = true)
+    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Spacer(Modifier.height(8.dp))
+            BrandMark(88.dp)
+            Spacer(Modifier.height(20.dp))
+            Text(stringResource(R.string.library_welcome_label), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, letterSpacing = 2.sp)
+            Spacer(Modifier.height(10.dp))
+            Text(stringResource(R.string.library_welcome_heading), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(R.string.library_welcome_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(28.dp))
+            ActionButton(stringResource(R.string.library_add_source), onAdd, Modifier.fillMaxWidth().focusRequester(initialFocus).testTag("welcome-add-source"), selected = true)
+            Spacer(Modifier.height(12.dp))
+            ActionButton(stringResource(R.string.library_open_m3u), onImport, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            ActionButton(stringResource(R.string.local_add_folder), onLocalFolder, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            ActionButton(stringResource(R.string.local_add_files), onLocalFiles, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            ActionButton(stringResource(R.string.library_try_demo), onDemo, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(16.dp))
+            Text(stringResource(R.string.library_demo_description), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(8.dp))
+            ActionButton(stringResource(R.string.library_privacy_policy), onPrivacy, Modifier.testTag("welcome-privacy"), compact = true)
+        }
     }
 }
 
@@ -427,7 +641,10 @@ private fun EmptyLibrary(tab: LibraryTab, filtered: Boolean, loading: Boolean, o
 }
 
 @Composable
-internal fun MediaCard(entry: MediaEntry, favorite: Boolean, playing: Boolean, onAction: (AppAction) -> Unit, modifier: Modifier = Modifier) {
+internal fun MediaCard(
+    entry: MediaEntry, favorite: Boolean, playing: Boolean, onAction: (AppAction) -> Unit, modifier: Modifier = Modifier,
+    onFavorite: (MediaEntry) -> Unit = { onAction(AppAction.ToggleFavorite(it)) },
+) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(18.dp)
     val favoriteDescription = stringResource(
@@ -453,7 +670,7 @@ internal fun MediaCard(entry: MediaEntry, favorite: Boolean, playing: Boolean, o
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(entry.name, style = MaterialTheme.typography.titleMedium, maxLines = 2, minLines = 2, overflow = TextOverflow.Ellipsis)
             Text(entry.group.ifBlank { if (entry.kind == MediaKind.LIVE) stringResource(R.string.library_live_video) else stringResource(R.string.library_video) }, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            ActionButton(if (favorite) stringResource(R.string.library_favorite_selected) else stringResource(R.string.library_favorite_add), { onAction(AppAction.ToggleFavorite(entry)) }, Modifier.fillMaxWidth().semantics { contentDescription = favoriteDescription }, compact = true, selected = favorite)
+            ActionButton(if (favorite) stringResource(R.string.library_favorite_selected) else stringResource(R.string.library_favorite_add), { onFavorite(entry) }, Modifier.fillMaxWidth().semantics { contentDescription = favoriteDescription }, compact = true, selected = favorite)
             if (entry.kind == MediaKind.LIVE) ActionButton(stringResource(R.string.library_tv_guide), { onAction(AppAction.OpenEpg(entry)) }, Modifier.fillMaxWidth(), compact = true)
         }
     }

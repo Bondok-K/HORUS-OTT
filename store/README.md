@@ -4,8 +4,8 @@ This directory contains prepared listing content for **OTT-play Native**, packag
 
 ## Prepared fields
 
-- Publisher: **alvit**.
-- Support email: **alvit.work@gmail.com**.
+- Publisher: **MB**.
+- Support email: **support@horustv.net**.
 - Public privacy policy: [Privacy Policy — OTT-play Native](https://astral-oasis-sbqd.here.now/).
 - Contact fields are also recorded in `contact.json`.
 - English listing: `en-US/title.txt`, `en-US/short-description.txt`, `en-US/full-description.txt`.

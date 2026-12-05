@@ -91,7 +91,7 @@ internal fun NativePlayerPane(
         val dialog = if (type != null && controller != null && controller.isCommandAvailable(Player.COMMAND_SET_TRACK_SELECTION_PARAMETERS)) {
             val parameters = controller.trackSelectionParameters
             val groups = controller.currentTracks.groups.filter { it.type == type }
-            TrackSelectionDialogBuilder(context, if (type == C.TRACK_TYPE_AUDIO) audioTitle else subtitleTitle, groups) { disabled, overrides ->
+            TrackSelectionDialogBuilder(androidx.appcompat.view.ContextThemeWrapper(context, R.style.Theme_Ottplay_TrackPicker), if (type == C.TRACK_TYPE_AUDIO) audioTitle else subtitleTitle, groups) { disabled, overrides ->
                 // An explicit Auto is meaningful even when the preferred language is absent
                 // and the player is already using its automatic fallback.
                 val next = controller.trackSelectionParameters.buildUpon()

@@ -17,6 +17,9 @@ private val Context.preferences by preferencesDataStore("player")
     val favorites: Set<String> = emptySet(),
     val backgroundPlayback: Boolean = true,
     val resumePositions: Map<String, Long> = emptyMap(),
+    val recents: List<String> = emptyList(),
+    val favoriteGroupNames: Map<Int, String> = emptyMap(),
+    val favoriteGroups: Map<String, Set<Int>> = emptyMap(),
     val audioTrack: TrackPreference = TrackPreference(),
     val subtitleTrack: TrackPreference = TrackPreference(),
 )

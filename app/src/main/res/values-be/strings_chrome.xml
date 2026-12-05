@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Дадаць плэйліст</string>
+    <string name="key_favorites_manager">Кіраванне абраным</string>
+    <string name="key_activation">Актывацыя</string>
+    <string name="activation_device_id">ID прылады</string>
+    <string name="activation_device_key">Ключ прылады</string>
+    <string name="activation_status">Статус</string>
+    <string name="activation_not_activated">Не актываваны</string>
+    <string name="activation_expires">Заканчваецца</string>
+    <string name="activation_remaining">Засталося</string>
+    <string name="activation_coming_soon">Актывацыя хутка з’явіцца.</string>
+    <string name="manage_title">Кіруйце плэйлістамі з камп’ютара</string>
+    <string name="manage_coming_soon">Вэб-партал хутка з’явіцца. Вы будзеце выкарыстоўваць гэтыя значэнні там.</string>
+</resources>
