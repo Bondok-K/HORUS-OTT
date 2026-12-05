@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Add playlist</string>
+    <string name="key_favorites_manager">Favorites manager</string>
+    <string name="key_activation">Activation</string>
+    <string name="activation_device_id">Device ID</string>
+    <string name="activation_device_key">Device key</string>
+    <string name="activation_status">Status</string>
+    <string name="activation_not_activated">Not activated</string>
+    <string name="activation_expires">Expires</string>
+    <string name="activation_remaining">Remaining</string>
+    <string name="activation_coming_soon">Activation is coming soon.</string>
+    <string name="manage_title">Manage playlists from your computer</string>
+    <string name="manage_coming_soon">The web portal is coming soon. You will use these values there.</string>
+</resources>
