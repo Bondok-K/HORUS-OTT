@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Wszystkie ulubione</string>
+    <string name="library_favorite_group_default">Ulubione %1$d</string>
+    <string name="library_rename">Zmień nazwę</string>
+    <string name="library_favorite_title">Ulubione: %1$s</string>
+</resources>
