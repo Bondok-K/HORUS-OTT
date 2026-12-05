@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Playlist hinzufügen</string>
+    <string name="key_favorites_manager">Favoritenverwaltung</string>
+    <string name="key_activation">Aktivierung</string>
+    <string name="activation_device_id">Geräte-ID</string>
+    <string name="activation_device_key">Geräteschlüssel</string>
+    <string name="activation_status">Status</string>
+    <string name="activation_not_activated">Nicht aktiviert</string>
+    <string name="activation_expires">Läuft ab</string>
+    <string name="activation_remaining">Verbleibend</string>
+    <string name="activation_coming_soon">Die Aktivierung folgt bald.</string>
+    <string name="manage_title">Playlists am Computer verwalten</string>
+    <string name="manage_coming_soon">Das Webportal folgt bald. Dort verwendest du diese Werte.</string>
+</resources>
