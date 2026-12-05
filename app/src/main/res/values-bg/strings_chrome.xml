@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_add_playlist">Добавяне на плейлист</string>
+    <string name="key_favorites_manager">Управление на любимите</string>
+    <string name="key_activation">Активиране</string>
+    <string name="activation_device_id">ID на устройството</string>
+    <string name="activation_device_key">Ключ на устройството</string>
+    <string name="activation_status">Състояние</string>
+    <string name="activation_not_activated">Не е активирано</string>
+    <string name="activation_expires">Изтича</string>
+    <string name="activation_remaining">Остават</string>
+    <string name="activation_coming_soon">Активирането скоро ще е налично.</string>
+    <string name="manage_title">Управлявайте плейлистите от компютъра си</string>
+    <string name="manage_coming_soon">Уеб порталът скоро ще е наличен. Там ще използвате тези стойности.</string>
+</resources>
