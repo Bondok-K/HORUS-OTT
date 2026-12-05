@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Barcha sevimlilar</string>
+    <string name="library_favorite_group_default">Sevimlilar %1$d</string>
+    <string name="library_rename">Nomini o‘zgartirish</string>
+    <string name="library_favorite_title">Sevimli: %1$s</string>
+</resources>
