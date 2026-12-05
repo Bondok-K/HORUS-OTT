@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_all_favorites">Όλα τα αγαπημένα</string>
+    <string name="library_favorite_group_default">Αγαπημένα %1$d</string>
+    <string name="library_rename">Μετονομασία</string>
+    <string name="library_favorite_title">Αγαπημένο: %1$s</string>
+</resources>
